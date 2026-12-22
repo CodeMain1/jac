@@ -6,7 +6,19 @@
 
 enum class TokenType
 {
-  WD_public
+  WD_public,  // public keyword
+  WD_class,   // class keyword
+  identfier,  // identfier
+  SY_P_curly, // {
+  WD_static,  // static keyword
+  WD_void,    // void
+  SY_P_pream, // (
+  SY_C_pream, // )
+  SY_dot,     // .
+  SY_semi,    // ;
+  SY_C_curly, // }
+  int_lit,    // int lit (intger number)
+  string_lit, // string text bewteen `"`
 };
 
 struct Token
@@ -24,7 +36,78 @@ public:
 
   inline std::vector<Token> tokenize()
   {
-    
+    std::vector<Token> tokens;
+    std::string buf;
+    while (peek().has_value())
+    {
+      if (std::isalpha(peek().value())) // keyword or identfier
+      {
+        buf.push_back(next());
+
+        while (peek().has_value() && std::isalnum(peek().value()))
+        {
+          buf.push_back(next());
+        }
+
+        if (buf == "public")
+        {
+          tokens.push_back(Token{.type = TokenType::WD_public});
+          buf.clear();
+        }
+        else if (buf == "class")
+        {
+          tokens.push_back(Token{.type = TokenType::WD_class});
+          buf.clear();
+        }
+        else if (buf == "static")
+        {
+          tokens.push_back(Token{.type = TokenType::WD_static});
+          buf.clear();
+        }
+        else if (buf == "void")
+        {
+          tokens.push_back(Token{.type = TokenType::WD_void});
+          buf.clear();
+        }
+        else
+        {
+          tokens.push_back(Token{.value = buf, .type = TokenType::identfier});
+          buf.clear();
+        }
+      }
+      else if (std::isdigit(peek().value())) // number
+      {
+        buf.push_back(next());
+
+        while (peek().has_value() && std::isdigit(peek().value()))
+        {
+          buf.push_back(next());
+        }
+
+        tokens.push_back(Token{.value = buf, .type = TokenType::int_lit});
+      }
+      // symbols
+      else if (peek().value() == '{')
+      {
+        tokens.push_back(Token{.type = TokenType::SY_P_curly});
+      }
+      else if (peek().value() == '(')
+      {
+        tokens.push_back(Token{.type = TokenType::SY_P_pream});
+      }
+      else if (peek().value() == ')')
+      {
+        tokens.push_back(Token{.type = TokenType::SY_C_pream});
+      }
+      else if (peek().value() == ';')
+      {
+        tokens.push_back(Token{.type = TokenType::SY_semi});
+      }
+      else if (peek().value() == '}')
+      {
+        tokens.push_back(Token{.type = TokenType::SY_C_curly});
+      }
+    }
   }
 
 private:
