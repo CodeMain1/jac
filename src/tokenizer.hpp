@@ -111,6 +111,11 @@ public:
         tokens.push_back(Token{.type = TokenType::SY_P_pream});
         next();
       }
+      else if (peek().value() == '.')
+      {
+        tokens.push_back(Token{.type = TokenType::SY_dot});
+        next();
+      }
       else if (peek().value() == ')')
       {
         tokens.push_back(Token{.type = TokenType::SY_C_pream});
