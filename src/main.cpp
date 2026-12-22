@@ -2,6 +2,8 @@
 #include <fstream>
 #include <sstream>
 
+#include "./tokenizer.hpp"
+
 int main(int argc, char *argv[])
 {
   if (argc != 2)
@@ -17,7 +19,7 @@ int main(int argc, char *argv[])
     ss << file.rdbuf();
     content = ss.str();
   }
-  
+
 
   return 0;
 }
