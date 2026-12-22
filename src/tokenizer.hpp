@@ -75,6 +75,16 @@ public:
           buf.clear();
         }
       }
+      else if (peek().value() == '"') // string
+      {
+        next();
+        while (peek().value() != '"')
+        {
+          buf.push_back(next());
+        }
+        next();
+        tokens.push_back(Token{.value = buf, .type = TokenType::string_lit});
+      }
       else if (std::isdigit(peek().value())) // number
       {
         buf.push_back(next());
