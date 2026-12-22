@@ -90,22 +90,27 @@ public:
       else if (peek().value() == '{')
       {
         tokens.push_back(Token{.type = TokenType::SY_P_curly});
+        next();
       }
       else if (peek().value() == '(')
       {
         tokens.push_back(Token{.type = TokenType::SY_P_pream});
+        next();
       }
       else if (peek().value() == ')')
       {
         tokens.push_back(Token{.type = TokenType::SY_C_pream});
+        next();
       }
       else if (peek().value() == ';')
       {
         tokens.push_back(Token{.type = TokenType::SY_semi});
+        next();
       }
       else if (peek().value() == '}')
       {
         tokens.push_back(Token{.type = TokenType::SY_C_curly});
+        next();
       }
     }
   }
