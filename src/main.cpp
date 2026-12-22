@@ -20,6 +20,7 @@ int main(int argc, char *argv[])
     content = ss.str();
   }
 
-
+  Tokenizer tokenizer(content);
+  const std::vector<Token> tokens = tokenizer.tokenize();
   return 0;
 }
