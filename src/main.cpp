@@ -1,8 +1,23 @@
 #include <iostream>
+#include <fstream>
+#include <sstream>
 
-int main()
+int main(int argc, char *argv[])
 {
-  std::cout << "Hello, World (Wsl)" << std::endl;
+  if (argc != 2)
+  {
+    std::cerr << "Incorrect Usage. Correct Usage is " << std::endl;
+    std::cerr << "jac <input.jac>" << std::endl;
+  }
+
+  std::string content;
+  {
+    std::fstream file(argv[1], std::ios::in);
+    std::stringstream ss;
+    ss << file.rdbuf();
+    content = ss.str();
+  }
+  
 
   return 0;
 }
