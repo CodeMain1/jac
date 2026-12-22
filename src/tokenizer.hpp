@@ -75,6 +75,10 @@ public:
           buf.clear();
         }
       }
+      else if (std::isspace(peek().value()))
+      {
+        next();
+      }
       else if (peek().value() == '"') // string
       {
         next();
